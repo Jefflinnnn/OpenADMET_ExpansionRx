@@ -1,0 +1,15 @@
+# Define Root
+root_dir: ${oc.env:PROJECT_ROOT, .}
+data_dir: ${paths.root_dir}/data
+
+# The registry for temporal paths
+raw: ${paths.data_dir}/01_raw
+splits: ${paths.data_dir}/02_splits/${data.method}
+
+# Sub-directories for splits
+training: ${paths.splits}/training
+validation: ${paths.splits}/validation
+blind_test: ${paths.splits}/testing
+
+
+
