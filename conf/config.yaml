@@ -2,4 +2,4 @@ defaults:
   - _self_
   - paths: default # Looks for default.yaml for paths
   - data: temporal # Looks for temporal.yaml for data handling
-  #- model: dmpnn # Looks for dmpnn.yaml for model handling
+  - model: dmpnn # Looks for dmpnn.yaml for model handling

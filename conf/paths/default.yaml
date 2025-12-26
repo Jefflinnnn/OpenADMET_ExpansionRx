@@ -11,5 +11,10 @@ training: ${paths.splits}/training
 validation: ${paths.splits}/validation
 blind_test: ${paths.splits}/testing
 
+# Featurized data cache
+featurized_cache: ${paths.data_dir}/03_featurized/${data.method}
 
-
+# Model artifacts
+checkpoints: ${paths.root_dir}/checkpoints/${now:%Y-%m-%d}/${now:%H-%M-%S}
+artifacts: ${paths.root_dir}/artifacts/${now:%Y-%m-%d}/${now:%H-%M-%S}
+wandb_dir: ${paths.root_dir}/wandb

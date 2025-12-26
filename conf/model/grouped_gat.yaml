@@ -1,0 +1,6 @@
+architecture: "grouped_gat"
+
+params:
+  hidden_dim: 128
+  trunk_layers: 3
+  heads: 4

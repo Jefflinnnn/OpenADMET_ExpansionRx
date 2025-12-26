@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.18.1"
+__generated_with = "0.18.3"
 app = marimo.App()
 
 
@@ -9,7 +9,9 @@ def _():
     import pandas as pd
     import numpy as np
     import altair as alt
-    return alt, np, pd
+    import seaborn as sns
+    import matplotlib.pyplot as plt
+    return alt, np, pd, plt, sns
 
 
 @app.cell
@@ -88,7 +90,7 @@ def _(alt, np, pd):
             row_charts = charts[i:i + 3]
             hconcat_row = alt.hconcat(*row_charts)
             row_list.append(hconcat_row)
-    
+
         combined_chart = alt.vconcat(*row_list).configure_axis(grid = False)
         return combined_chart
 
@@ -111,7 +113,7 @@ def _(alt, np, pd):
     # scaler_params = z_scaler(log_transform_training_df, endpoints_to_be_normalized)
     # scaled_training_df = apply_z_normalization(scaled_training_df, scaler_params, endpoints_to_be_normalized)
     # scaled_validation_df = apply_z_normalization(scaled_training_df, scaler_params, endpoints_to_be_normalized)
-    return simple_data_splitter, visualize_endpoint_distributions
+    return (visualize_endpoint_distributions,)
 
 
 @app.cell
@@ -141,44 +143,19 @@ def _(training_df):
 
 
 @app.cell
-def _(simple_data_splitter, training_df):
-    train, val = simple_data_splitter(training_df)
-    return
+def _(np, training_df):
+    numeric_df = training_df.select_dtypes(include=[np.number])
+    correlation_matrix = numeric_df.corr()
+    correlation_matrix
+    return (correlation_matrix,)
 
 
 @app.cell
-def _():
-    # import random
-
-    # import wandb
-
-    # # Start a new wandb run to track this script.
-    # run = wandb.init(
-    #     # Set the wandb entity where your project will be logged (generally your team name).
-    #     entity="jefflinnnn-personal",
-    #     # Set the wandb project where this run will be logged.
-    #     project="test",
-    #     # Track hyperparameters and run metadata.
-    #     config={
-    #         "learning_rate": 0.02,
-    #         "architecture": "CNN",
-    #         "dataset": "CIFAR-100",
-    #         "epochs": 10,
-    #     },
-    # )
-
-    # # Simulate training.
-    # epochs = 10
-    # offset = random.random() / 5
-    # for epoch in range(2, epochs):
-    #     acc = 1 - 2**-epoch - random.random() / epoch - offset
-    #     loss = 2**-epoch + random.random() / epoch + offset
-
-    #     # Log metrics to wandb.
-    #     run.log({"acc": acc, "loss": loss})
-
-    # # Finish the run and upload any remaining data.
-    # run.finish()
+def _(correlation_matrix, plt, sns):
+    plt.figure(figsize=(8, 6))
+    sns.heatmap(correlation_matrix, annot=True, cmap='coolwarm', fmt=".2f")
+    plt.title('Correlation Matrix')
+    plt.show()
     return
 
 

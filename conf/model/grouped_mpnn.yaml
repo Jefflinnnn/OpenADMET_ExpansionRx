@@ -1,0 +1,5 @@
+architecture: grouped_mpnn
+
+params:
+  hidden_dim: 128
+  trunk_layers: 3
