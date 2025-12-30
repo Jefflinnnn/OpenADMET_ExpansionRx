@@ -284,10 +284,18 @@ class MoleculeDataModule(pl.LightningDataModule):
         train_targets_transformed = self._transform_targets(train_targets_raw, self.target_columns)
         
         # 2. Standard Scaling (Z-Score) on top of transformed data
-        # Impute NaNs for fitting the scaler, but keep them in data (or handle as mask)
-        # Note: Standard scaler handles NaN fitting poorly, so we impute mean just for the fit.
-        fit_data = np.nan_to_num(train_targets_transformed, nan=np.nanmean(train_targets_transformed, axis=0))
-        self.scaler.fit(fit_data)
+        # FIX: Calculate mean/std ignoring NaNs so we don't underestimate variance of sparse tasks
+        # train_targets_transformed might have NaNs
+        means = np.nanmean(train_targets_transformed, axis=0)
+        stds = np.nanstd(train_targets_transformed, axis=0)
+
+        # Handle constant columns (std=0) to avoid div/0
+        stds = np.where(stds == 0, 1.0, stds)
+
+        self.scaler.mean_ = means
+        self.scaler.scale_ = stds
+        self.scaler.var_ = stds ** 2
+        self.scaler.n_samples_seen_ = np.sum(~np.isnan(train_targets_transformed), axis=0)
         self._fitted = True
         
         train_targets_final = self.scaler.transform(train_targets_transformed)
