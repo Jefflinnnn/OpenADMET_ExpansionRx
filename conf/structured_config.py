@@ -50,7 +50,7 @@ class DefaultPaths:
     raw: str = "${paths.data_dir}/01_raw" 
     splits: str = "${paths.data_dir}/02_splits/${data.method}"  
     training: str = "${paths.splits}/training"  
-    validation: str = "${paths.splits}/validation" 
+    validation: Optional[str] = "${paths.splits}/validation" 
     blind_test: str = "${paths.splits}/testing" 
     featurized_cache: str = "${paths.data_dir}/03_featurized/${data.method}"
     checkpoints: str = "${paths.root_dir}/checkpoints/${now:%Y-%m-%d}/${now:%H-%M-%S}"
@@ -101,7 +101,10 @@ class TrainingConfig:
 @dataclass
 class FeaturizerConfig:
     type: str = "molgraph"
-    use_edges: bool = True # Crucial for GATv2/GINE
+    use_edges: bool = True  # Crucial for GATv2/GINE
+    use_ecfp: bool = False  # Set to True for models expecting ECFP fusion (e.g., GIN with extra_feature_dim)
+    ecfp_mode: str = "standard"  # "standard" or "multiscale"
+    ecfp_bits: int = 1024  # Should match model.params.extra_feature_dim
 
 def register_all_configs():
     """Register all configs with Hydra"""

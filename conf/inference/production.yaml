@@ -1,0 +1,16 @@
+# Production Inference Config
+# Usage: python src/inference.py +inference=production
+
+# Paths to trained artifacts (Absolute paths typically safer, but relative works if run from root)
+checkpoint_path: checkpoints/2025-12-30/01-33-15/epoch_epoch=278-loss_train_loss=0.1407.ckpt
+scaler_path: checkpoints/2025-12-30/01-33-15/scaler.pkl
+featurizer_path: checkpoints/2025-12-30/01-33-15/featurizer.pkl
+
+# Input Data
+csv_path: data/01_raw/test.csv
+
+# Output
+output_path: data/04_predictions/final_test_predictions.csv
+
+# Model Config
+architecture: grouped_gat

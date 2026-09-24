@@ -1,0 +1,31 @@
+# Base Training Configuration
+
+batch_size: 64
+max_epochs: 300
+min_epochs: 25
+lr: 0.00001
+
+loss_type: "huber"
+accelerator: "mps"
+devices: 1
+log_every_n_steps: 10
+
+# Early Stopping
+save_top_k: 3
+early_stopping_patience: 50
+early_stopping_min_delta: 0.0001
+
+# Gradient Stability
+gradient_clip_val: 1.0
+accumulate_grad_batches: 1
+
+target_columns:
+  - "LogD"
+  - "KSOL"
+  - "HLM CLint"
+  - "MLM CLint"
+  - "Caco-2 Permeability Papp A>B"
+  - "Caco-2 Permeability Efflux"
+  - "MPPB"
+  - "MBPB"
+  - "MGMB"

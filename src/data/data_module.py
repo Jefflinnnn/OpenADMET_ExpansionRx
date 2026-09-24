@@ -75,6 +75,11 @@ class MoleculeDataset(Dataset):
             elif hasattr(graph, 'edge_attr') and graph.edge_attr is not None:
                 # PyG style
                 edge_attr = graph.edge_attr
+                
+            # Extra Features (ECFP)
+            ecfp = None
+            if hasattr(graph, 'ecfp'):
+                ecfp = torch.tensor(graph.ecfp, dtype=torch.float).unsqueeze(0) # [1, 2048]
             
             # Validation: Dimensions
             if x.dim() != 2 or x.shape[0] == 0:
@@ -88,6 +93,8 @@ class MoleculeDataset(Dataset):
             
             # 4. Construct Data object (Including Edge Attributes!)
             data = torch_geometric.data.Data(x=x, edge_index=edge_index, edge_attr=edge_attr)
+            if ecfp is not None:
+                data.extra_features = ecfp # Store as extra_features for the model to find
             
             # 5. Targets (y)
             if self.targets is not None:
@@ -215,7 +222,7 @@ class MoleculeDataModule(pl.LightningDataModule):
         df = pd.read_csv(path)
         
         if self.featurizer is None:
-            self.featurizer = MoleculeFeaturizer()
+            self.featurizer = MoleculeFeaturizer(use_ecfp=True)
             
         smiles_list = df['SMILES'].tolist()
         raw_graphs = self.featurizer.featurize(smiles_list)

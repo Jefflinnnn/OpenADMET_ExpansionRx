@@ -1,0 +1,6 @@
+method: "full"
+id_column:  "Molecule Name"
+
+urls: 
+  training: "hf://datasets/openadmet/openadmet-expansionrx-challenge-train-data/expansion_data_train.csv"
+  blinded_test: "hf://datasets/openadmet/openadmet-expansionrx-challenge-test-data-blinded/expansion_data_test_blinded.csv"

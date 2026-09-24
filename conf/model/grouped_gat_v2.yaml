@@ -1,0 +1,8 @@
+architecture: grouped_gat_v2
+
+params:
+  hidden_dim: 128
+  trunk_layers: 3
+  params:
+  heads: 4 # GAT Heads
+  pooling_heads: 3 # Global Pooling Heads per layer

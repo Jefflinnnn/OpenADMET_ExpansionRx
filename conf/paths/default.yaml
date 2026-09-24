@@ -11,8 +11,8 @@ training: ${paths.splits}/training
 validation: ${paths.splits}/validation
 blind_test: ${paths.splits}/testing
 
-# Featurized data cache
-featurized_cache: ${paths.data_dir}/03_featurized/${data.method}
+# Featurized data cache (includes ECFP suffix to avoid cache mismatches)
+featurized_cache: ${paths.data_dir}/03_featurized/${data.method}_${oc.select:featurizer.use_ecfp,false}_ecfp
 
 # Model artifacts
 checkpoints: ${paths.root_dir}/checkpoints/${now:%Y-%m-%d}/${now:%H-%M-%S}

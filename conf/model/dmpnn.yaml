@@ -1,0 +1,11 @@
+# D-MPNN Configuration
+# Directed Message Passing Neural Network (Chemprop-style architecture)
+
+architecture: "dmpnn"
+
+params:
+  hidden_dim: 300       # Chemprop default
+  num_layers: 3         # Message passing depth
+  dropout: 0.0          # Chemprop default (no dropout)
+  aggregation: "mean"   # "sum" or "mean" for graph readout
+  extra_feature_dim: 0  # Set to 1024 if using ECFP

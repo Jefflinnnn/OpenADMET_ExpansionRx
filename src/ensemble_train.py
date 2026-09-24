@@ -8,8 +8,10 @@ import wandb
 import torch
 import numpy as np
 
-# This will call register_all_configs()
-import conf.structured_config
+import omegaconf
+import typing
+# This is required because Hydra stores config objects in the checkpoint
+torch.serialization.add_safe_globals([DictConfig, ListConfig, omegaconf.base.ContainerMetadata, typing.List])
 
 from src.models import get_model
 from src.data.data_module import MoleculeDataModule
@@ -33,8 +35,8 @@ def main(cfg: DictConfig):
     # Initialize data module (same for all models)
     data_module = MoleculeDataModule(
         train_path=Path(cfg.paths.training) / 'train.csv',
-        val_path=Path(cfg.paths.validation) / 'validation.csv',
-        test_path=Path(cfg.paths.blind_test) / 'test.csv',
+        val_path=Path(cfg.paths.validation) / 'validation.csv' if cfg.paths.validation else None,
+        test_path=Path(cfg.paths.blind_test) / 'test.csv' if cfg.paths.blind_test else None,
         featurizer=featurizer,
         batch_size=cfg.ensemble_training.batch_size,
         target_columns=cfg.training.target_columns,

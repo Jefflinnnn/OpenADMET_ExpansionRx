@@ -1,0 +1,17 @@
+# Define Root
+root_dir: ${oc.env:PROJECT_ROOT, .}
+data_dir: ${paths.root_dir}/data
+
+# Sub-directories for splits
+training: ${paths.data_dir}/01_raw
+validation: null
+# Use the temporal splits for the final test set location
+blind_test: ${paths.data_dir}/02_splits/temporal/testing
+
+# Featurized data cache (includes ECFP suffix to avoid cache mismatches)
+featurized_cache: ${paths.data_dir}/03_featurized/${data.method}_${oc.select:featurizer.use_ecfp,false}_ecfp
+
+# Model artifacts
+checkpoints: ${paths.root_dir}/checkpoints/${now:%Y-%m-%d}/${now:%H-%M-%S}
+artifacts: ${paths.root_dir}/artifacts/${now:%Y-%m-%d}/${now:%H-%M-%S}
+wandb_dir: ${paths.root_dir}/wandb
